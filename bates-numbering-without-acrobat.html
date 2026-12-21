@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bates Numbering Without Acrobat on a Mac — BatesStamp</title>
+<meta name="description" content="How to Bates number PDFs on a Mac without an Adobe Acrobat subscription: a one-time Mac app that numbers a whole production offline, with prefix, suffix and a CSV register.">
+<link rel="canonical" href="https://francescolagioni.github.io/batesstamp/bates-numbering-without-acrobat.html">
+<meta name="google-site-verification" content="0Fkn_wu-noSVgcpJXr1SHPMTS2Ft7W7g7rR6c6q0I0M" />
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "name": "Bates Stamp: PDF Numbering",
+   "alternateName": "BatesStamp",
+   "operatingSystem": "macOS 14 or later",
+   "applicationCategory": "BusinessApplication",
+   "description": "Mac app that applies continuous, searchable Bates numbers to batches of PDFs, offline. Free for productions up to 50 pages; Bates Stamp Pro removes the limit with a one-time purchase.",
+   "url": "https://francescolagioni.github.io/batesstamp/",
+   "downloadUrl": "https://apps.apple.com/us/app/bates-stamp-pdf-numbering/id6811325879",
+   "offers": [
+    {
+     "@type": "Offer",
+     "name": "Bates Stamp (free up to 50 pages per production)",
+     "price": "0",
+     "priceCurrency": "USD"
+    },
+    {
+     "@type": "Offer",
+     "name": "Bates Stamp Pro (in-app purchase, one time)",
+     "price": "39.99",
+     "priceCurrency": "USD"
+    }
+   ],
+   "publisher": {
+    "@type": "Organization",
+    "name": "LGN Service di Corrado Lagioni"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "name": "Bates Numbering Without Acrobat on a Mac — BatesStamp",
+   "url": "https://francescolagioni.github.io/batesstamp/bates-numbering-without-acrobat.html",
+   "description": "How to Bates number PDFs on a Mac without an Adobe Acrobat subscription: a one-time Mac app that numbers a whole production offline, with prefix, suffix and a CSV register.",
+   "inLanguage": "en"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Can I Bates number PDFs on a Mac without Adobe Acrobat?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. macOS has no built-in Bates numbering, but a dedicated Mac app such as BatesStamp numbers a batch of PDFs continuously, with prefix, suffix and starting number, without Acrobat."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is BatesStamp a subscription?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It is free for productions up to 50 pages. Bates Stamp Pro removes the limit with a one-time in-app purchase of $39.99."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are the numbers searchable, as in Acrobat?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The number is written as text in the page content with a standard PDF font, so it can be selected and found with Cmd-F. The exception is an encrypted PDF: there the number goes on as an annotation, and the app tells you it will not be searchable."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do my documents get uploaded anywhere?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The app is sandboxed without the network entitlement. The only connection is Apple's own App Store purchase check."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="wrap-wide">
+        <a class="brand" href="index.html"><img src="icon.png" alt="">BatesStamp</a>
+        <nav>
+            <a href="index.html">Product</a>
+            <a href="guide.html">Guide</a>
+            <a href="what-is-a-bates-number.html">Basics</a>
+            <a href="how-to-bates-number-pdf-mac.html">Mac options</a>
+            <a href="bates-numbering-multiple-files.html">Multiple files</a>
+            <a href="compare.html">Compare</a>
+            <a href="support.html">Support</a>
+            <a href="privacy.html">Privacy</a>
+        </nav>
+    </div>
+</header>
+
+<main class="wrap">
+
+    <div class="page-head">
+        <h1>Bates numbering without Acrobat</h1>
+        <p class="lead">
+            If the Acrobat Pro renewal is due and Bates numbering is the one thing you still open it for, that one job can move to a Mac app you pay for once, or not at all on small productions.
+        </p>
+    </div>
+
+    <section class="block">
+        <h2>What you would be replacing</h2>
+        <p>
+            Acrobat Pro is sold as a subscription; the
+            <a href="compare.html">price comparison</a> puts the three-year cost
+            next to the other options. BatesStamp does Bates numbering and
+            nothing else. It is free for productions up to 50 pages, and Bates
+            Stamp Pro removes the limit for $39.99, once.
+        </p>
+        <p>
+            Whatever replaces Acrobat for this has to keep one sequence running
+            from the first page of the first file to the last page of the last
+            one. BatesStamp does: three files with 29 pages between them come out
+            as <code>SMITH-000001</code> to <code>SMITH-000029</code>, and no file
+            starts over at 1. You set the prefix, an optional suffix, the number
+            of digits and the start number. The number is written into the page
+            as text in a standard PDF font, so a Cmd-F search for
+            <code>SMITH-000017</code> in Preview or Acrobat lands on the page.
+            Placement covers the six usual spots, top or bottom, left, center or
+            right, with offsets in points, Helvetica, Times or Courier, 6 to 72 pt,
+            in any color.
+        </p>
+    </section>
+
+    <section class="block">
+        <h2>The same production, step by step</h2>
+        <ol>
+            <li>Drag the PDFs, or whole folders, onto the BatesStamp window, or choose <strong>File › Add Files…</strong> (Cmd-O). Folders are scanned for PDFs.</li>
+            <li>Put the files in production order by dragging rows, or with <strong>Sort › By Name</strong> or <strong>By Date Modified</strong>.</li>
+            <li>Fill in <strong>Prefix</strong>, <strong>Suffix</strong>, <strong>Digits</strong> and <strong>Start Number</strong>. The range label underneath shows the first and last number before anything is written.</li>
+            <li>Under <strong>Stamp</strong>, set <strong>Position</strong>, the offsets, <strong>Font</strong>, <strong>Size</strong> and <strong>Color</strong>, and check the <strong>Preview</strong> of the first page.</li>
+            <li>Press <strong>Stamp…</strong> (Cmd-B) and pick an output folder. It opens in the Finder when the batch is done, with the numbered copies and <code>bates_log.csv</code>. The files you dragged in are not changed.</li>
+        </ol>
+    </section>
+
+    <section class="block">
+        <h2>What stays with Acrobat</h2>
+        <p>
+            Redaction, OCR, editing and signatures. BatesStamp does none of them,
+            so if you rely on Acrobat for any of those, this replaces only the
+            numbering. It runs on macOS 14 or later; there is no Windows or iPad
+            version.
+        </p>
+    </section>
+
+    <section class="block">
+        <h2>Questions</h2>
+        <div class="faq">
+            <section>
+                <h3>Can I Bates number PDFs on a Mac without Adobe Acrobat?</h3>
+                <p>Yes. macOS has no built-in Bates numbering, but a dedicated Mac app such as BatesStamp numbers a batch of PDFs continuously, with prefix, suffix and starting number, without Acrobat.</p>
+            </section>
+            <section>
+                <h3>Is BatesStamp a subscription?</h3>
+                <p>No. It is free for productions up to 50 pages. Bates Stamp Pro removes the limit with a one-time in-app purchase of $39.99.</p>
+            </section>
+            <section>
+                <h3>Are the numbers searchable, as in Acrobat?</h3>
+                <p>Yes. The number is written as text in the page content with a standard PDF font, so it can be selected and found with Cmd-F. The exception is an encrypted PDF: there the number goes on as an annotation, and the app tells you it will not be searchable.</p>
+            </section>
+            <section>
+                <h3>Do my documents get uploaded anywhere?</h3>
+                <p>No. The app is sandboxed without the network entitlement. The only connection is Apple's own App Store purchase check.</p>
+            </section>
+        </div>
+    </section>
+
+    <section class="block">
+        <h2>Get Bates Stamp</h2>
+        <p>
+            Free for productions up to 50 pages. Bates Stamp Pro removes the
+            limit: <strong>$39.99</strong> once, no subscription. macOS 14 or
+            later, Apple silicon and Intel.
+        </p>
+        <p class="store">
+            <a class="store-badge" href="https://apps.apple.com/us/app/bates-stamp-pdf-numbering/id6811325879">
+                <picture>
+                    <source srcset="mac-app-store-badge-white.svg" media="(prefers-color-scheme: dark)">
+                    <img src="mac-app-store-badge-black.svg" alt="Download on the Mac App Store" width="180" height="46">
+                </picture>
+            </a>
+        </p>
+        <p class="availability">Available on the Mac App Store in the United States, the United Kingdom, Canada, Australia and other regions. Not currently on sale in the European Union.</p>
+    </section>
+
+    <section class="block">
+        <h2>Related</h2>
+        <p>
+            <a href="what-is-a-bates-number.html">What is a Bates number?</a> — the format, the conventions, and the mistakes.<br>
+            <a href="how-to-bates-number-pdf-mac.html">How to Bates number a PDF on a Mac</a> — every option, side by side.<br>
+            <a href="bates-numbering-multiple-files.html">Numbering across multiple files without restarting</a> — why it goes wrong and how to check.<br>
+            <a href="guide.html">Running a production with BatesStamp</a> — the whole job in five steps.
+        </p>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="wrap-wide">
+        <p>BatesStamp — <a href="guide.html">Guide</a> · <a href="compare.html">Compare</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a></p>
+        <p class="publisher">
+            BatesStamp is published by LGN Service di Corrado Lagioni<br>
+            Via Mabellini 19, 25015 Desenzano del Garda (BS), Italy<br>
+            Contact: <a href="mailto:batesstamp.support@gmail.com">batesstamp.support@gmail.com</a>
+        </p>
+    </div>
+</footer>
+
+</body>
+</html>

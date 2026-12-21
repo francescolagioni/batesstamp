@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bates Production Log: a CSV Register of Every Number — BatesStamp</title>
+<meta name="description" content="What a Bates production log should record, and the bates_log.csv register BatesStamp writes for every batch: files, first and last number, pages and SHA-256 hash.">
+<link rel="canonical" href="https://francescolagioni.github.io/batesstamp/bates-production-log-csv.html">
+<meta name="google-site-verification" content="0Fkn_wu-noSVgcpJXr1SHPMTS2Ft7W7g7rR6c6q0I0M" />
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "name": "Bates Stamp: PDF Numbering",
+   "alternateName": "BatesStamp",
+   "operatingSystem": "macOS 14 or later",
+   "applicationCategory": "BusinessApplication",
+   "description": "Mac app that applies continuous, searchable Bates numbers to batches of PDFs, offline. Free for productions up to 50 pages; Bates Stamp Pro removes the limit with a one-time purchase.",
+   "url": "https://francescolagioni.github.io/batesstamp/",
+   "downloadUrl": "https://apps.apple.com/us/app/bates-stamp-pdf-numbering/id6811325879",
+   "offers": [
+    {
+     "@type": "Offer",
+     "name": "Bates Stamp (free up to 50 pages per production)",
+     "price": "0",
+     "priceCurrency": "USD"
+    },
+    {
+     "@type": "Offer",
+     "name": "Bates Stamp Pro (in-app purchase, one time)",
+     "price": "39.99",
+     "priceCurrency": "USD"
+    }
+   ],
+   "publisher": {
+    "@type": "Organization",
+    "name": "LGN Service di Corrado Lagioni"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "name": "Bates Production Log: a CSV Register of Every Number — BatesStamp",
+   "url": "https://francescolagioni.github.io/batesstamp/bates-production-log-csv.html",
+   "description": "What a Bates production log should record, and the bates_log.csv register BatesStamp writes for every batch: files, first and last number, pages and SHA-256 hash.",
+   "inLanguage": "en"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="wrap-wide">
+        <a class="brand" href="index.html"><img src="icon.png" alt="">BatesStamp</a>
+        <nav>
+            <a href="index.html">Product</a>
+            <a href="guide.html">Guide</a>
+            <a href="what-is-a-bates-number.html">Basics</a>
+            <a href="how-to-bates-number-pdf-mac.html">Mac options</a>
+            <a href="bates-numbering-multiple-files.html">Multiple files</a>
+            <a href="compare.html">Compare</a>
+            <a href="support.html">Support</a>
+            <a href="privacy.html">Privacy</a>
+        </nav>
+    </div>
+</header>
+
+<main class="wrap">
+
+    <div class="page-head">
+        <h1>A Bates production log you do not have to write by hand</h1>
+        <p class="lead">
+            Eight months on, opposing counsel asks which file carried ACME-001207, and whether the copy on the screen is the one that was served. The register written with the production answers both.
+        </p>
+    </div>
+
+    <section class="block">
+        <h2>What the log should hold</h2>
+        <p>
+            For each file: what it was called before and after numbering, the
+            first and last number on it, how many pages it has, and a fingerprint
+            of the produced copy that changes if a single byte does.
+        </p>
+    </section>
+
+    <section class="block">
+        <h2>The register BatesStamp writes</h2>
+        <p>
+            Every batch writes <code>bates_log.csv</code> into the output folder
+            (or <code>bates_log 2.csv</code> if one is already there), beside the
+            stamped copies, one row per file produced:
+        </p>
+        <div class="table-scroll">
+            <table class="compare">
+                <thead><tr><th scope="col">Column</th><th scope="col">What it holds</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row"><code>original_file</code></th><td>Name of the file you added</td></tr>
+                    <tr><th scope="row"><code>output_file</code></th><td>Name of the stamped copy</td></tr>
+                    <tr><th scope="row"><code>first_number</code>, <code>last_number</code></th><td>The Bates range on that file</td></tr>
+                    <tr><th scope="row"><code>pages</code></th><td>Page count</td></tr>
+                    <tr><th scope="row"><code>sha256</code></th><td>SHA-256 hash of the stamped copy</td></tr>
+                    <tr><th scope="row"><code>method</code></th><td><code>text</code> (searchable) or <code>annotation</code> (encrypted originals)</td></tr>
+                    <tr><th scope="row"><code>original_path</code></th><td>Where the original was on your Mac</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>
+            It opens in Excel, Numbers or any spreadsheet. By default each copy is
+            named after the original plus its range, such as
+            <code>Contract_ACME-000001-ACME-000014.pdf</code>; turn on
+            <strong>Keep original file names</strong> to keep the names as they
+            were.
+        </p>
+    </section>
+
+    <section class="block">
+        <h2>Checking a copy against the log</h2>
+        <p>
+            In Terminal, <code>shasum -a 256 "Contract_ACME-000001-ACME-000014.pdf"</code>
+            prints the file's SHA-256. If it matches the <code>sha256</code> column,
+            that copy is the one that was produced.
+        </p>
+    </section>
+
+    <section class="block">
+        <h2>Get Bates Stamp</h2>
+        <p>
+            Free for productions up to 50 pages. Bates Stamp Pro removes the
+            limit: <strong>$39.99</strong> once, no subscription. macOS 14 or
+            later, Apple silicon and Intel.
+        </p>
+        <p class="store">
+            <a class="store-badge" href="https://apps.apple.com/us/app/bates-stamp-pdf-numbering/id6811325879">
+                <picture>
+                    <source srcset="mac-app-store-badge-white.svg" media="(prefers-color-scheme: dark)">
+                    <img src="mac-app-store-badge-black.svg" alt="Download on the Mac App Store" width="180" height="46">
+                </picture>
+            </a>
+        </p>
+        <p class="availability">Available on the Mac App Store in the United States, the United Kingdom, Canada, Australia and other regions. Not currently on sale in the European Union.</p>
+    </section>
+
+    <section class="block">
+        <h2>Related</h2>
+        <p>
+            <a href="what-is-a-bates-number.html">What is a Bates number?</a> — the format, the conventions, and the mistakes.<br>
+            <a href="how-to-bates-number-pdf-mac.html">How to Bates number a PDF on a Mac</a> — every option, side by side.<br>
+            <a href="bates-numbering-multiple-files.html">Numbering across multiple files without restarting</a> — why it goes wrong and how to check.<br>
+            <a href="guide.html">Running a production with BatesStamp</a> — the whole job in five steps.
+        </p>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="wrap-wide">
+        <p>BatesStamp — <a href="guide.html">Guide</a> · <a href="compare.html">Compare</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a></p>
+        <p class="publisher">
+            BatesStamp is published by LGN Service di Corrado Lagioni<br>
+            Via Mabellini 19, 25015 Desenzano del Garda (BS), Italy<br>
+            Contact: <a href="mailto:batesstamp.support@gmail.com">batesstamp.support@gmail.com</a>
+        </p>
+    </div>
+</footer>
+
+</body>
+</html>

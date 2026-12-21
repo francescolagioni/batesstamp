@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remove Bates Numbers From a PDF on a Mac — BatesStamp</title>
+<meta name="description" content="How to remove Bates numbers added by BatesStamp and get back a file identical to the original, byte for byte, and what to do with numbers added by other tools.">
+<link rel="canonical" href="https://francescolagioni.github.io/batesstamp/remove-bates-numbers-pdf.html">
+<meta name="google-site-verification" content="0Fkn_wu-noSVgcpJXr1SHPMTS2Ft7W7g7rR6c6q0I0M" />
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "name": "Bates Stamp: PDF Numbering",
+   "alternateName": "BatesStamp",
+   "operatingSystem": "macOS 14 or later",
+   "applicationCategory": "BusinessApplication",
+   "description": "Mac app that applies continuous, searchable Bates numbers to batches of PDFs, offline. Free for productions up to 50 pages; Bates Stamp Pro removes the limit with a one-time purchase.",
+   "url": "https://francescolagioni.github.io/batesstamp/",
+   "downloadUrl": "https://apps.apple.com/us/app/bates-stamp-pdf-numbering/id6811325879",
+   "offers": [
+    {
+     "@type": "Offer",
+     "name": "Bates Stamp (free up to 50 pages per production)",
+     "price": "0",
+     "priceCurrency": "USD"
+    },
+    {
+     "@type": "Offer",
+     "name": "Bates Stamp Pro (in-app purchase, one time)",
+     "price": "39.99",
+     "priceCurrency": "USD"
+    }
+   ],
+   "publisher": {
+    "@type": "Organization",
+    "name": "LGN Service di Corrado Lagioni"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "name": "Remove Bates Numbers From a PDF on a Mac — BatesStamp",
+   "url": "https://francescolagioni.github.io/batesstamp/remove-bates-numbers-pdf.html",
+   "description": "How to remove Bates numbers added by BatesStamp and get back a file identical to the original, byte for byte, and what to do with numbers added by other tools.",
+   "inLanguage": "en"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="wrap-wide">
+        <a class="brand" href="index.html"><img src="icon.png" alt="">BatesStamp</a>
+        <nav>
+            <a href="index.html">Product</a>
+            <a href="guide.html">Guide</a>
+            <a href="what-is-a-bates-number.html">Basics</a>
+            <a href="how-to-bates-number-pdf-mac.html">Mac options</a>
+            <a href="bates-numbering-multiple-files.html">Multiple files</a>
+            <a href="compare.html">Compare</a>
+            <a href="support.html">Support</a>
+            <a href="privacy.html">Privacy</a>
+        </nav>
+    </div>
+</header>
+
+<main class="wrap">
+
+    <div class="page-head">
+        <h1>Remove Bates numbers from a PDF</h1>
+        <p class="lead">
+            The batch went out of the app with SMTIH- on every page. If BatesStamp put the numbers there, it can take them off and give you back files identical to the originals.
+        </p>
+    </div>
+
+    <section class="block">
+        <h2>Why the original comes back exactly</h2>
+        <p>
+            BatesStamp adds the number as an incremental update: it is appended
+            after the original bytes of the PDF instead of being mixed into them.
+            Removal cuts that addition off, so the clean copy matches the original
+            byte for byte. If someone saved changes to the stamped file afterwards,
+            removal refuses and says why rather than throw their work away.
+        </p>
+        <p>
+            Encrypted PDFs are the exception. They are numbered with an
+            annotation instead, and removal takes those annotations off and
+            leaves the rest of each page as it was.
+        </p>
+    </section>
+
+    <section class="block">
+        <h2>Step by step</h2>
+        <ol>
+            <li>In BatesStamp choose <strong>File › Remove Bates Stamps…</strong> (Shift-Cmd-R), or the eraser button in the toolbar.</li>
+            <li>Select the stamped PDFs.</li>
+            <li>Choose a folder for the clean copies. The stamped files you selected stay as they are.</li>
+            <li>The summary shows how many files were cleaned and how many stamps came off.</li>
+        </ol>
+        <p>
+            Removal has no page limit in the free version.
+        </p>
+    </section>
+
+    <section class="block">
+        <h2>Numbers added by another tool</h2>
+        <p>
+            BatesStamp only recognises its own stamps; on anything else it reports
+            "No BatesStamp numbers found". If another program stamped the file,
+            look for a remove function in that program. If the numbers were
+            flattened into a page image, removing them cleanly is
+            rarely possible, and the unstamped original is the way back. That is the argument for
+            numbering copies and keeping the originals untouched.
+        </p>
+    </section>
+
+    <section class="block">
+        <h2>Get Bates Stamp</h2>
+        <p>
+            Free for productions up to 50 pages. Bates Stamp Pro removes the
+            limit: <strong>$39.99</strong> once, no subscription. macOS 14 or
+            later, Apple silicon and Intel.
+        </p>
+        <p class="store">
+            <a class="store-badge" href="https://apps.apple.com/us/app/bates-stamp-pdf-numbering/id6811325879">
+                <picture>
+                    <source srcset="mac-app-store-badge-white.svg" media="(prefers-color-scheme: dark)">
+                    <img src="mac-app-store-badge-black.svg" alt="Download on the Mac App Store" width="180" height="46">
+                </picture>
+            </a>
+        </p>
+        <p class="availability">Available on the Mac App Store in the United States, the United Kingdom, Canada, Australia and other regions. Not currently on sale in the European Union.</p>
+    </section>
+
+    <section class="block">
+        <h2>Related</h2>
+        <p>
+            <a href="what-is-a-bates-number.html">What is a Bates number?</a> — the format, the conventions, and the mistakes.<br>
+            <a href="how-to-bates-number-pdf-mac.html">How to Bates number a PDF on a Mac</a> — every option, side by side.<br>
+            <a href="bates-numbering-multiple-files.html">Numbering across multiple files without restarting</a> — why it goes wrong and how to check.<br>
+            <a href="guide.html">Running a production with BatesStamp</a> — the whole job in five steps.
+        </p>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="wrap-wide">
+        <p>BatesStamp — <a href="guide.html">Guide</a> · <a href="compare.html">Compare</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a></p>
+        <p class="publisher">
+            BatesStamp is published by LGN Service di Corrado Lagioni<br>
+            Via Mabellini 19, 25015 Desenzano del Garda (BS), Italy<br>
+            Contact: <a href="mailto:batesstamp.support@gmail.com">batesstamp.support@gmail.com</a>
+        </p>
+    </div>
+</footer>
+
+</body>
+</html>

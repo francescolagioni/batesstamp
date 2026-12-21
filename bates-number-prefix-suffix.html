@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bates Stamp a PDF with a Prefix and Suffix (Format Examples) — BatesStamp</title>
+<meta name="description" content="How Bates number prefixes, suffixes and leading zeros work, with format examples, and how to set prefix, suffix, digits and start number in BatesStamp on a Mac.">
+<link rel="canonical" href="https://francescolagioni.github.io/batesstamp/bates-number-prefix-suffix.html">
+<meta name="google-site-verification" content="0Fkn_wu-noSVgcpJXr1SHPMTS2Ft7W7g7rR6c6q0I0M" />
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "name": "Bates Stamp: PDF Numbering",
+   "alternateName": "BatesStamp",
+   "operatingSystem": "macOS 14 or later",
+   "applicationCategory": "BusinessApplication",
+   "description": "Mac app that applies continuous, searchable Bates numbers to batches of PDFs, offline. Free for productions up to 50 pages; Bates Stamp Pro removes the limit with a one-time purchase.",
+   "url": "https://francescolagioni.github.io/batesstamp/",
+   "downloadUrl": "https://apps.apple.com/us/app/bates-stamp-pdf-numbering/id6811325879",
+   "offers": [
+    {
+     "@type": "Offer",
+     "name": "Bates Stamp (free up to 50 pages per production)",
+     "price": "0",
+     "priceCurrency": "USD"
+    },
+    {
+     "@type": "Offer",
+     "name": "Bates Stamp Pro (in-app purchase, one time)",
+     "price": "39.99",
+     "priceCurrency": "USD"
+    }
+   ],
+   "publisher": {
+    "@type": "Organization",
+    "name": "LGN Service di Corrado Lagioni"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "name": "Bates Stamp a PDF with a Prefix and Suffix (Format Examples) — BatesStamp",
+   "url": "https://francescolagioni.github.io/batesstamp/bates-number-prefix-suffix.html",
+   "description": "How Bates number prefixes, suffixes and leading zeros work, with format examples, and how to set prefix, suffix, digits and start number in BatesStamp on a Mac.",
+   "inLanguage": "en"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Can a Bates number have a suffix?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. In BatesStamp the suffix is an optional field placed right after the padded number, for example DEF_000001-CONF."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How many digits should a Bates number have?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Enough that the last page of the whole matter fits without adding a digit. Six digits is a common default; BatesStamp accepts 1 to 15."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does BatesStamp add a hyphen between prefix and number?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It joins prefix, number and suffix exactly as typed, so include the hyphen or underscore in the prefix or suffix yourself."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="wrap-wide">
+        <a class="brand" href="index.html"><img src="icon.png" alt="">BatesStamp</a>
+        <nav>
+            <a href="index.html">Product</a>
+            <a href="guide.html">Guide</a>
+            <a href="what-is-a-bates-number.html">Basics</a>
+            <a href="how-to-bates-number-pdf-mac.html">Mac options</a>
+            <a href="bates-numbering-multiple-files.html">Multiple files</a>
+            <a href="compare.html">Compare</a>
+            <a href="support.html">Support</a>
+            <a href="privacy.html">Privacy</a>
+        </nav>
+    </div>
+</header>
+
+<main class="wrap">
+
+    <div class="page-head">
+        <h1>Bates stamp with a prefix and a suffix</h1>
+        <p class="lead">
+            The label on the page is a prefix, a number padded with zeros and sometimes a suffix, typed next to each other. BatesStamp adds nothing between them, which is where most format mistakes start.
+        </p>
+    </div>
+
+    <section class="block">
+        <h2>How the parts join</h2>
+        <div class="table-scroll">
+            <table class="compare">
+                <thead>
+                    <tr><th scope="col">Prefix</th><th scope="col">Digits</th><th scope="col">Suffix</th><th scope="col">First page</th></tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row"><code>ACME-</code></th><td>6</td><td>(none)</td><td><code>ACME-000001</code></td></tr>
+                    <tr><th scope="row"><code>ACME</code></th><td>6</td><td>(none)</td><td><code>ACME000001</code></td></tr>
+                    <tr><th scope="row"><code>DEF_</code></th><td>6</td><td><code>-CONF</code></td><td><code>DEF_000001-CONF</code></td></tr>
+                    <tr><th scope="row"><code>DEF_</code></th><td>6</td><td><code>CONF</code></td><td><code>DEF_000001CONF</code></td></tr>
+                    <tr><th scope="row">(none)</th><td>8</td><td>(none)</td><td><code>00000001</code></td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>
+            The second and fourth rows are the usual surprise: without a hyphen
+            or an underscore typed at the end of the prefix or the start of the
+            suffix, the parts run together. The range label under the fields
+            shows the exact result before you stamp, so read it.
+        </p>
+    </section>
+
+    <section class="block">
+        <h2>Choosing the format</h2>
+        <p>
+            The prefix tells your pages from the other side's, so make it short and
+            specific to the party or the matter. Choose enough digits that the last
+            page of the whole matter fits without an extra one: six covers 999,999
+            pages and is a common default, and BatesStamp accepts 1 to 15. A suffix
+            is optional; some teams use one for a confidentiality tier or a volume,
+            and then keep it the same for the whole matter.
+        </p>
+        <p>
+            The number is drawn with the standard PDF fonts, so stick to Latin
+            letters, digits and common punctuation. If the prefix or suffix holds
+            a character those fonts cannot print, BatesStamp refuses to stamp
+            those files and gives the reason in the batch summary. If a case management order or an
+            ESI protocol sets the format, follow it;
+            <a href="what-is-a-bates-number.html">What is a Bates number?</a>
+            covers the conventions.
+        </p>
+    </section>
+
+    <section class="block">
+        <h2>Setting it in BatesStamp</h2>
+        <ol>
+            <li>Add your PDFs to the list.</li>
+            <li>Under <strong>Numbering</strong>, type the <strong>Prefix</strong> and, if you need one, the <strong>Suffix</strong>.</li>
+            <li>Set <strong>Digits</strong> with the stepper and the <strong>Start Number</strong> (0 to 999,999,999).</li>
+            <li>Check the range label, suffix included.</li>
+            <li>Choose position, font, size and color under <strong>Stamp</strong>, then press <strong>Stamp…</strong>.</li>
+        </ol>
+        <p>
+            Next time, the clock button beside the prefix field lists the prefixes
+            of earlier productions.
+        </p>
+    </section>
+
+    <section class="block">
+        <h2>Questions</h2>
+        <div class="faq">
+            <section>
+                <h3>Can a Bates number have a suffix?</h3>
+                <p>Yes. In BatesStamp the suffix is an optional field placed right after the padded number, for example DEF_000001-CONF.</p>
+            </section>
+            <section>
+                <h3>How many digits should a Bates number have?</h3>
+                <p>Enough that the last page of the whole matter fits without adding a digit. Six digits is a common default; BatesStamp accepts 1 to 15.</p>
+            </section>
+            <section>
+                <h3>Does BatesStamp add a hyphen between prefix and number?</h3>
+                <p>No. It joins prefix, number and suffix exactly as typed, so include the hyphen or underscore in the prefix or suffix yourself.</p>
+            </section>
+        </div>
+    </section>
+
+    <section class="block">
+        <h2>Get Bates Stamp</h2>
+        <p>
+            Free for productions up to 50 pages. Bates Stamp Pro removes the
+            limit: <strong>$39.99</strong> once, no subscription. macOS 14 or
+            later, Apple silicon and Intel.
+        </p>
+        <p class="store">
+            <a class="store-badge" href="https://apps.apple.com/us/app/bates-stamp-pdf-numbering/id6811325879">
+                <picture>
+                    <source srcset="mac-app-store-badge-white.svg" media="(prefers-color-scheme: dark)">
+                    <img src="mac-app-store-badge-black.svg" alt="Download on the Mac App Store" width="180" height="46">
+                </picture>
+            </a>
+        </p>
+        <p class="availability">Available on the Mac App Store in the United States, the United Kingdom, Canada, Australia and other regions. Not currently on sale in the European Union.</p>
+    </section>
+
+    <section class="block">
+        <h2>Related</h2>
+        <p>
+            <a href="what-is-a-bates-number.html">What is a Bates number?</a> — the format, the conventions, and the mistakes.<br>
+            <a href="how-to-bates-number-pdf-mac.html">How to Bates number a PDF on a Mac</a> — every option, side by side.<br>
+            <a href="bates-numbering-multiple-files.html">Numbering across multiple files without restarting</a> — why it goes wrong and how to check.<br>
+            <a href="guide.html">Running a production with BatesStamp</a> — the whole job in five steps.
+        </p>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="wrap-wide">
+        <p>BatesStamp — <a href="guide.html">Guide</a> · <a href="compare.html">Compare</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a></p>
+        <p class="publisher">
+            BatesStamp is published by LGN Service di Corrado Lagioni<br>
+            Via Mabellini 19, 25015 Desenzano del Garda (BS), Italy<br>
+            Contact: <a href="mailto:batesstamp.support@gmail.com">batesstamp.support@gmail.com</a>
+        </p>
+    </div>
+</footer>
+
+</body>
+</html>
