@@ -1,569 +1,189 @@
-/* BatesStamp — hand-written stylesheet.
-   No framework, no external font, no remote asset of any kind: the site makes
-   the same promise the app does.
+/* Lagioni Apps: stile C "Pannello", foglio comune a tutti i siti delle app.
+   A sinistra un pannello fisso con i fatti che decidono l'acquisto (prezzo, offline,
+   requisiti, link allo store) e la navigazione; a destra il testo della pagina.
+   Sotto i 900 px il pannello va in alto. Nessun font, script o immagine remota.
+   Ogni sito cambia SOLO il blocco "App" qui sotto. */
 
-   The page is set the way a well-made document is set: a serif for the
-   headings, a sans for the text, and one colour — the navy from the app's icon
-   — carrying every piece of structure. Light reads off a warm paper, dark off
-   a night blue mixed down from that same navy; neither is a flat white or a
-   flat black. Gold is kept back for one job only: the focus ring. */
+/* === App: l'unico blocco che cambia da un sito all'altro ===================
+   --sel       colore dell'icona: selezione, pulsante store, link (tema chiaro)
+   --sel-dark  lo stesso colore schiarito: link e titoletti nel tema scuro
+   Valori: PDF Compare #0F4B44 / #7FD1C3 · Bates Stamp #1F426E / #8FB6EE
+           Exhibit Stamp #A2461A / #F2A273 · FilingReady #5B3592 / #C4A6F5
+           PDF Accessibility Checker #0A4FBF / #9CC0FF */
+:root { --sel: #1F426E; --sel-dark: #8FB6EE; }
+/* ======================================================================== */
 
 :root {
-    --font-serif: Charter, "Bitstream Charter", "Iowan Old Style",
-                  "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
-    --font-sans:  -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
-                  Roboto, Helvetica, Arial, sans-serif;
-    --font-mono:  ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-
-    /* Type. An 18px body with wide gaps between the levels, so a heading is
-       never mistaken for emphasised text. */
-    --text-xs:   0.8125rem;   /* 13 */
-    --text-sm:   0.9375rem;   /* 15 */
-    --text-base: 1.125rem;    /* 18 — the body, never smaller */
-    --text-md:   1.25rem;     /* 20 */
-    --text-lg:   1.75rem;     /* 28 */
-
-    /* Space: multiples of 8, so the vertical rhythm never drifts. */
-    --space-1:  0.5rem;
-    --space-2:  1rem;
-    --space-3:  1.5rem;
-    --space-4:  2rem;
-    --space-5:  3rem;
-    --space-6:  4rem;
-    --space-7:  5.5rem;
-
-    --measure: 33.5em;        /* ~72 characters at the body size */
-    --container: 41rem;       /* the reading column */
-    --container-wide: 76rem;  /* masthead, hero and screenshots */
-
-    /* Warm paper, near-black ink, and the icon's navy. */
-    --bg:       #faf8f4;
-    --surface:  #f3efe7;
-    --line:     #e0d9cd;
-    --line-soft:#eae4d9;
-
-    --ink:      #12161a;      /* headings */
-    --text:     #262c33;      /* body */
-    --text-2:   #525c66;      /* secondary prose */
-    --text-3:   #6e7883;      /* notes, captions, footer */
-
-    --navy:     #1f426e;      /* the one accent: links and structure */
-    --navy-2:   #163254;      /* its hover */
-    --navy-soft:rgba(31, 66, 110, 0.32);
-
-    --gold:     #b8860b;      /* held back for the focus ring alone */
-
-    --shadow-1: rgba(18, 22, 26, 0.07);
-    --shadow-2: rgba(18, 22, 26, 0.10);
-    --edge:     rgba(18, 22, 26, 0.22);
-
-    --hero-bg:   var(--surface);
-    --page-wash: none;
+    --win: #F2F2F4; --pane: #FFFFFF; --ink: #111315; --text: #2B2F33; --muted: #5C6268; --line: #D9DCE0;
+    --link: var(--sel);
+    --panel-w: 340px;
+    --measure: 40em;
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    color-scheme: light dark;
 }
-
-/* Dark: a night blue mixed down from the icon's navy, never a flat black. The
-   surfaces sit a step lighter than the page and are drawn with a low-opacity
-   hairline rather than a shadow, which on a dark ground reads as dirt. Every
-   text colour below clears WCAG AA against the page, against the surfaces and
-   against the brightest point of the hero wash. */
-
 @media (prefers-color-scheme: dark) {
-    :root {
-        --bg:       #0e1524;
-        --surface:  #162034;
-        --line:     rgba(154, 184, 228, 0.18);
-        --line-soft:rgba(154, 184, 228, 0.11);
-
-        --ink:      #f2f0ec;
-        --text:     #e8e6e1;   /* 14.6:1 — warm, not white */
-        --text-2:   #a8b2c4;   /*  8.5:1 */
-        --text-3:   #97a3b8;   /*  7.2:1 */
-
-        --navy:     #8fb6ee;   /*  8.8:1 — the icon's blue, opened up */
-        --navy-2:   #b0cdf5;
-        --navy-soft:rgba(143, 182, 238, 0.42);
-
-        --gold:     #e7b54b;
-
-        --shadow-1: rgba(0, 0, 0, 0.30);
-        --shadow-2: rgba(0, 0, 0, 0.38);
-        --edge:     rgba(186, 208, 240, 0.26);
-
-        /* No band behind the top of the home page here — a wash laid over the
-           page itself instead, so it runs behind the masthead too and has no
-           edge anywhere. At full strength it lands on #1b2d4c, the icon.s own
-           navy, and it is gone within 500px of the top of the page: well above
-           the first paragraph of running text. */
-        --hero-bg:   transparent;
-        --page-wash:
-            radial-gradient(75% 500px at 24% 0%,
-                rgba(43, 74, 125, 0.45) 0%,
-                rgba(43, 74, 125, 0) 72%);
-    }
+    :root { --win: #1C1D1F; --pane: #121314; --ink: #F2F3F4; --text: #D6D9DC; --muted: #A3A9AF; --line: #34373B; --link: var(--sel-dark); }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-
-html {
-    -webkit-text-size-adjust: 100%;
-    background: var(--bg);
-}
-
+html { -webkit-text-size-adjust: 100%; }
 body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--font-sans);
-    font-size: var(--text-base);
-    line-height: 1.6;
+    margin: 0; min-height: 100vh;
+    display: grid; grid-template-columns: var(--panel-w) minmax(0, 1fr);
+    background: linear-gradient(to right, var(--win) var(--panel-w), var(--line) var(--panel-w),
+                var(--line) calc(var(--panel-w) + 1px), var(--pane) calc(var(--panel-w) + 1px));
+    color: var(--text); font: 17px/1.6 var(--sans);
     -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
 }
 
-/* The home page carries the wash; every other page is flat. It is laid on the
-   page rather than on the hero so that it runs behind the masthead as well and
-   has no edge for the eye to catch. */
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; border-radius: 3px; }
 
-body.home {
-    background-image: var(--page-wash);
-    background-repeat: no-repeat;
+.skip { position: absolute; left: 12px; top: -60px; z-index: 10; background: var(--sel); color: #fff;
+        padding: 10px 14px; border-radius: 8px; font-weight: 600; text-decoration: none; }
+.skip:focus { top: 12px; }
+
+/* --- Il pannello ---------------------------------------------------------- */
+.insp {
+    position: sticky; top: 0; align-self: start; max-height: 100vh; overflow: auto;
+    padding: 28px 24px 32px; display: flex; flex-direction: column; gap: 20px;
 }
+.insp .app { display: flex; gap: 14px; align-items: center; color: var(--ink); text-decoration: none; }
+.insp .app img { width: 60px; height: 60px; flex: none; display: block; }
+.insp .app b { display: block; font-size: 20px; line-height: 1.2; letter-spacing: -.01em; }
+.insp .app small { display: block; text-wrap: balance; font-size: 14px; line-height: 1.35; color: var(--muted); margin-top: 2px; }
+.grp-h { font: 600 12px/1 var(--sans); color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin: 0 0 8px; }
+.grp dl { margin: 0; background: var(--pane); border: 1px solid var(--line); border-radius: 9px; }
+.grp dl div { display: flex; justify-content: space-between; gap: 14px; padding: 8px 12px; font-size: 14px; line-height: 1.4; border-top: 1px solid var(--line); }
+.grp dl div:first-child { border-top: 0; }
+.grp dt { color: var(--muted); }
+.grp dd { margin: 0; color: var(--ink); font-weight: 600; text-align: right; }
+.badge { align-self: flex-start; display: block; }
+.badge img { display: block; width: 180px; height: auto; }
+.side-nav { display: flex; flex-direction: column; font-size: 15px; }
+.side-nav a { color: var(--text); text-decoration: none; padding: 6px 10px; border-radius: 6px; }
+.side-nav a[aria-current] { background: var(--sel); color: #fff; font-weight: 600; }
+.side-nav a:not([aria-current]):hover { background: rgba(127, 127, 127, .15); }
+.family { font-size: 14px; color: var(--muted); margin: 0; border-top: 1px solid var(--line); padding-top: 14px; }
 
-/* --- Type --- */
+/* --- Il testo della pagina ------------------------------------------------ */
+.stream { padding: 56px 64px 48px; max-width: 1000px; min-width: 0; }
+.stream .wrap, .stream .wrap-wide { max-width: none; margin: 0; padding: 0; }
+main { display: block; }
 
-h1, h2 {
-    font-family: var(--font-serif);
-    color: var(--ink);
-    font-weight: 600;
-    margin: 0;
-    text-wrap: balance;
-    letter-spacing: 0;
-}
+h1, h2, h3 { color: var(--ink); text-wrap: balance; }
+h1 { font-size: clamp(2.1rem, 1.1rem + 2.5vw, 3.4rem); line-height: 1.06; letter-spacing: -.028em; font-weight: 750; margin: 0 0 20px; }
+h2 { font-size: 27px; line-height: 1.2; letter-spacing: -.02em; margin: 52px 0 16px; }
+h3 { font-size: 18px; line-height: 1.4; margin: 28px 0 6px; }
+p { max-width: var(--measure); margin: 0 0 1em; }
+ul, ol { max-width: var(--measure); padding-left: 1.3em; margin: 0 0 1.2em; }
+li { margin: 0 0 .5em; }
+li::marker { color: var(--muted); }
+strong { color: var(--ink); font-weight: 650; }
+code { white-space: nowrap; font: .88em var(--mono); background: rgba(127, 127, 127, .14); padding: 1px 5px; border-radius: 4px; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
 
-h1 {
-    font-size: clamp(2.125rem, 1.5rem + 2.4vw, 2.875rem);
-    line-height: 1.14;
-}
-
-h2 {
-    font-size: var(--text-lg);
-    line-height: 1.25;
-    margin-bottom: var(--space-3);
-}
-
-h3 {
-    font-family: var(--font-sans);
-    font-size: var(--text-base);
-    font-weight: 600;
-    color: var(--ink);
-    line-height: 1.45;
-    margin: 0 0 var(--space-1);
-    letter-spacing: -0.004em;
-}
-
-p { margin: 0 0 var(--space-3); max-width: var(--measure); }
-p:last-child { margin-bottom: 0; }
-
-/* Lists read as prose, so they keep the reading measure and the paragraph
-   rhythm rather than the browser's defaults. */
-
-ul, ol {
-    margin: 0 0 var(--space-3);
-    padding-left: 1.3em;
-    max-width: var(--measure);
-}
-
-li { margin-bottom: var(--space-2); padding-left: 0.2em; }
-li:last-child { margin-bottom: 0; }
-
-li::marker { color: var(--text-3); }
-
-strong { font-weight: 600; color: var(--ink); }
-
-/* Links are underlined everywhere they sit in prose. In a legal context it
-   should never take a hover to find out what is a link. */
-
-a {
-    color: var(--navy);
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-decoration-color: var(--navy-soft);
-    text-underline-offset: 0.16em;
-}
-
-a:hover {
-    color: var(--navy-2);
-    text-decoration-color: currentColor;
-}
-
-a:focus-visible {
-    outline: 2px solid var(--gold);
-    outline-offset: 2px;
-    border-radius: 2px;
-}
-
-code {
-    font-family: var(--font-mono);
-    font-size: 0.86em;
-    color: var(--navy);
-    background: var(--surface);
-    border: 1px solid var(--line-soft);
-    border-radius: 3px;
-    padding: 0.1em 0.34em;
-    white-space: nowrap;
-}
-
-/* --- Frame --- */
-
-.wrap {
-    max-width: var(--container);
-    margin: 0 auto;
-    padding: 0 var(--space-3);
-}
-
-.wrap-wide {
-    max-width: var(--container-wide);
-    margin: 0 auto;
-    padding: 0 var(--space-3);
-}
-
-.site-header {
-    padding: var(--space-3) 0;
-    border-bottom: 1px solid var(--line);
-}
-
-.site-header .wrap-wide {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-2);
-    flex-wrap: wrap;
-}
-
-.brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-family: var(--font-serif);
-    font-size: var(--text-md);
-    font-weight: 600;
-    color: var(--ink);
-    text-decoration: none;
-}
-
-.brand:hover { color: var(--ink); }
-.brand img { width: 26px; height: 26px; display: block; }
-
-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-1) var(--space-4);
-    font-size: var(--text-sm);
-}
-
-nav a {
-    color: var(--text-2);
-    text-decoration: none;
-    padding-bottom: 2px;
-    border-bottom: 2px solid transparent;
-}
-
-nav a:hover { color: var(--ink); border-bottom-color: var(--line); }
-
-nav a[aria-current="page"] {
-    color: var(--ink);
-    font-weight: 600;
-    border-bottom-color: var(--navy);
-}
-
-main { padding: var(--space-7) 0; }
-main.home { padding-top: 0; }
-
-.block + .block { margin-top: var(--space-6); }
-
-.site-footer {
-    border-top: 1px solid var(--line);
-    padding: var(--space-5) 0 var(--space-6);
-    color: var(--text-3);
-    font-size: var(--text-sm);
-    line-height: 1.6;
-}
-
-.site-footer p { max-width: none; margin-bottom: 0; }
-.site-footer a { color: var(--text-2); text-decoration-color: var(--line); }
-.site-footer a:hover { color: var(--ink); }
-
-.site-footer .publisher {
-    margin-top: var(--space-3);
-    color: var(--text-3);
-}
-
-/* --- Home: the first screen says what it is, what it costs, where to buy it,
-   and shows the application itself. Nothing is held back for later. --- */
-
-.hero {
-    background: var(--hero-bg);
-    border-bottom: 1px solid var(--line);
-    padding: var(--space-5) 0;
-}
-
-.hero-grid {
-    display: grid;
-    gap: var(--space-5);
-    align-items: center;
-}
-
-.hero-text { min-width: 0; }
-
-/* The app icon leads the page. macOS icons carry their own shape and their
-   own shadow, so nothing is added here — no frame, no ring, no drop shadow. */
-.hero .app-icon {
-    width: 176px;
-    height: 176px;
-    display: block;
-    margin-bottom: var(--space-3);
-}
-
-.hero h1 { margin-bottom: var(--space-3); }
-
-.lead {
-    font-size: var(--text-md);
-    line-height: 1.55;
-    color: var(--text-2);
-    max-width: 34em;
-}
-
-.hero .lead { margin-bottom: var(--space-4); }
-
-/* Price: the one line that has to be read, so it is set in the serif and
-   ruled off from the prose above it. */
-.price {
-    font-family: var(--font-serif);
-    text-wrap: balance;
-    font-size: var(--text-md);
-    color: var(--ink);
-    border-top: 1px solid var(--line);
-    padding-top: var(--space-3);
-    max-width: 34em;
-}
-
-.price strong { font-weight: 600; }
-
-@media (min-width: 62rem) {
-    .hero-grid {
-        grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
-        gap: var(--space-6);
-    }
-}
-
-/* --- Page intro on the inner pages --- */
-
-.page-head { margin-bottom: var(--space-6); }
-.page-head h1 { margin-bottom: var(--space-3); }
+/* Apertura: hero della home, intestazione delle pagine interne */
+.hero { padding: 0; margin: 0 0 8px; background: none; color: inherit; border: 0; }
+.hero-grid { display: grid; gap: 40px; }
+.hero .app-icon { display: none; } /* l'icona e' gia' nel pannello */
+.hero h2 { margin-top: 0; }
+.lead, .band.hero p { font-size: 20px; line-height: 1.5; color: var(--text); max-width: 34em; }
+.page-head { margin-bottom: 40px; }
 .page-head .lead { margin-bottom: 0; }
+.price { font-size: 17px; color: var(--ink); border-left: 3px solid var(--sel); padding: 2px 0 2px 14px; max-width: 34em; }
+@media (prefers-color-scheme: dark) { .price { border-left-color: var(--sel-dark); } }
+p.store { margin: 24px 0 8px; }
+.store-badge { display: inline-block; }
+.store-badge img { display: block; width: 180px; height: auto; }
+.availability, .note, .table-note, .muted { font-size: 15px; color: var(--muted); }
+.note { margin-top: 40px; }
 
-/* --- The Mac App Store badge. Apple's artwork, served from this site rather
-   than hotlinked, black on light and white on dark as their guidelines
-   require. The availability line below it is the plain truth about where it
-   is on sale. --- */
+/* FilingReady: la fascia colorata diventa testo normale */
+.band { background: none; color: inherit; }
+.band.hero { padding: 0; margin-bottom: 36px; }
+.band.hero p { margin: 0; }
 
-.store { margin: var(--space-4) 0 var(--space-2); }
+.block + .block { margin-top: 56px; }
+.block > h2:first-child { margin-top: 0; }
 
-.store-badge {
-    display: inline-block;
-    text-decoration: none;
-}
-
-.store-badge img {
-    display: block;
-    width: 180px;
-    height: auto;
-}
-
-.availability {
-    font-size: var(--text-sm);
-    color: var(--text-3);
-    max-width: 42em;
-}
-
-/* --- Screenshots. The application itself, shown large: a hairline and a soft
-   shadow that follow the window's own rounded corners, and nothing else. No
-   device frames, no perspective, no decoration. --- */
-
+/* Schermate */
 .shot { margin: 0; }
+.shot img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+.shot figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; max-width: 50em; }
+.gallery { display: grid; gap: 28px; margin: 48px 0; }
 
-.shot img {
-    display: block;
-    width: 100%;
-    height: auto;
-    filter:
-        drop-shadow(0 0 0.5px var(--edge))
-        drop-shadow(0 1px 1px var(--shadow-1))
-        drop-shadow(0 12px 28px var(--shadow-2));
-}
+/* Punti di forza: griglia a filetti (Bates, Exhibit) e schede (FilingReady) */
+div.features { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+div.features .feature { padding: 20px 28px 20px 0; border-bottom: 1px solid var(--line); }
+div.features .feature:nth-child(even) { padding: 20px 0 20px 28px; border-left: 1px solid var(--line); }
+.feature h3 { margin: 0 0 6px; }
+.feature p { font-size: 16px; color: var(--muted); margin: 0; }
+ul.features { list-style: none; padding: 0; max-width: none; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+ul.features li { margin: 0; padding: 16px 18px; background: var(--win); border: 1px solid var(--line); border-radius: 10px; font-size: 16px; }
+ul.features strong { display: block; margin-bottom: 4px; }
 
-.gallery {
-    margin: var(--space-7) auto;
-    max-width: 62rem;
-    padding: 0 var(--space-3);
-    display: grid;
-    gap: var(--space-7);
-}
-
-/* --- Features: a grid drawn with hairlines, not with boxes --- */
-
-.features {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-4) var(--space-5);
-}
-
-.feature {
-    border-top: 1px solid var(--line);
-    padding-top: var(--space-2);
-}
-
-.feature p {
-    color: var(--text-2);
-    font-size: var(--text-sm);
-    max-width: 34em;
-    margin-bottom: 0;
-}
-
-/* --- Facts --- */
-
-.facts { margin: 0 0 var(--space-3); }
-.facts dt { font-weight: 600; color: var(--ink); margin-top: var(--space-3); }
+/* Elenchi di fatti, domande, contatti */
+.facts { margin: 0 0 1.2em; }
+.facts dt { font-weight: 650; color: var(--ink); margin-top: 16px; }
 .facts dt:first-of-type { margin-top: 0; }
-.facts dd { margin: 0; color: var(--text-2); max-width: var(--measure); }
-
-/* --- Comparison table: alternating rows kept quiet, figures aligned on the
-   right and set in tabular numerals so the columns read down. --- */
-
-.table-scroll {
-    overflow-x: auto;
-    margin-bottom: var(--space-3);
-    -webkit-overflow-scrolling: touch;
-}
-
-table.compare {
-    border-collapse: collapse;
-    width: 100%;
-    min-width: 33rem;
-    font-size: var(--text-sm);
-    text-align: left;
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-}
-
-table.compare th,
-table.compare td {
-    padding: 0.85rem var(--space-2);
-    vertical-align: top;
-}
-
-table.compare thead th {
-    font-size: var(--text-xs);
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--text-3);
-    border-bottom: 1px solid var(--line);
-    white-space: nowrap;
-}
-
-table.compare tbody th {
-    font-weight: 600;
-    color: var(--ink);
-    padding-right: var(--space-3);
-}
-
-table.compare tbody td { color: var(--text-2); }
-
-table.compare tbody tr:nth-child(odd) { background: var(--surface); }
-
-/* Figures right-aligned, in tabular numerals. */
-table.compare .num {
-    text-align: right;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-}
-
-/* Our own row: navy down the left edge and the figures in full ink. */
-table.compare tr.is-ours th { box-shadow: inset 3px 0 0 var(--navy); }
-table.compare tr.is-ours th,
-table.compare tr.is-ours td { color: var(--ink); }
-
-.table-note {
-    color: var(--text-3);
-    font-size: var(--text-sm);
-}
-
-/* --- FAQ --- */
-
+.facts dd { margin: 2px 0 0; color: var(--muted); max-width: var(--measure); }
 .faq { border-top: 1px solid var(--line); }
-
-.faq section {
-    border-bottom: 1px solid var(--line);
-    padding: var(--space-4) 0;
-}
-
-.faq h3 { margin-bottom: var(--space-2); }
-.faq p { color: var(--text-2); font-size: var(--text-sm); }
+.faq section { border-bottom: 1px solid var(--line); padding: 22px 0; }
+.faq h3 { margin-top: 0; }
 .faq p:last-child { margin-bottom: 0; }
+details { border-bottom: 1px solid var(--line); padding: 12px 0; max-width: var(--measure); }
+details:first-of-type { border-top: 1px solid var(--line); }
+summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+summary::marker { color: var(--link); }
+details p, details ol, details ul { margin: 10px 0 4px; }
+.contact { margin-bottom: 40px; }
+.email { font-size: 20px; font-weight: 600; word-break: break-word; }
 
-/* --- Contact --- */
+/* Riquadri (FilingReady) */
+.panel { background: var(--win); border: 1px solid var(--line); border-radius: 10px; padding: 18px 22px; margin: 28px 0; max-width: var(--measure); }
+.panel p:last-child { margin-bottom: 0; }
+.notice { border-left: 4px solid var(--sel); }
+@media (prefers-color-scheme: dark) { .notice { border-left-color: var(--sel-dark); } }
+.button { display: inline-block; background: var(--sel); color: #fff; font-weight: 700; padding: 11px 18px; border-radius: 9px; text-decoration: none; }
+.button:hover { filter: brightness(1.12); color: #fff; }
 
-.contact { margin-bottom: var(--space-6); }
+/* Tabelle di confronto */
+.table-scroll { overflow-x: auto; margin-bottom: 16px; -webkit-overflow-scrolling: touch; }
+table.compare { border-collapse: collapse; width: 100%; min-width: 33rem; font-size: 15px; text-align: left; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+table.compare th, table.compare td { padding: 12px 14px; vertical-align: top; }
+table.compare thead th { font-size: 12px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); white-space: nowrap; }
+table.compare tbody th { color: var(--ink); font-weight: 650; }
+table.compare tbody tr:nth-child(odd) { background: var(--win); }
+table.compare .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.compare tr.is-ours th { box-shadow: inset 3px 0 0 var(--sel); }
+table.compare tr.is-ours th, table.compare tr.is-ours td { color: var(--ink); }
 
-.contact .email {
-    font-family: var(--font-serif);
-    font-size: var(--text-md);
-    display: inline-block;
-    margin-bottom: var(--space-2);
+/* Pie' di pagina */
+.stream > footer, .site-footer { margin-top: 64px; border-top: 1px solid var(--line); padding-top: 18px; font-size: 14px; color: var(--muted); }
+.stream > footer p { max-width: none; margin: 0 0 6px; color: var(--muted); }
+.stream > footer a { color: var(--muted); }
+.publisher { margin-top: 12px; }
+
+/* --- Schermo stretto: il pannello va in alto ----------------------------- */
+@media (max-width: 900px) {
+    body { display: block; background: var(--pane); }
+    .insp { position: static; max-height: none; overflow: visible; background: var(--win); border-bottom: 1px solid var(--line); padding: 20px 20px 22px; gap: 16px; }
+    .grp dl { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); overflow: hidden; }
+    .grp dl div { display: block; border: 0; background: var(--pane); padding: 7px 10px; }
+    .grp dl div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .grp dd { text-align: left; }
+    .grp dt { font-size: 12px; }
+    .side-nav { flex-direction: row; flex-wrap: wrap; gap: 6px; }
+    .side-nav a { border: 1px solid var(--line); background: var(--pane); padding: 5px 10px; }
+    .stream { padding: 32px 20px 40px; }
+    div.features, ul.features { grid-template-columns: 1fr; }
+    div.features .feature, div.features .feature:nth-child(even) { padding: 16px 0; border-left: 0; }
+    h2 { font-size: 23px; margin-top: 40px; }
+    .lead, .band.hero p { font-size: 18px; }
 }
-
-.contact p { color: var(--text-2); font-size: var(--text-sm); }
-
-.note {
-    color: var(--text-3);
-    font-size: var(--text-sm);
-    margin-top: var(--space-5);
-}
-
-/* A table is a figure, not prose: on a wide screen it is allowed to step out
-   past the reading measure, so the names in the first column stay on one or
-   two lines. */
-@media (min-width: 62rem) {
-    .table-scroll {
-        width: calc(100% + 8rem);
-        margin-left: -4rem;
-    }
-}
-
-/* --- Narrow: iPad in portrait, then the phone. The reading measure does the
-   work; only the two-column blocks have to give way. --- */
-
-@media (max-width: 62rem) {
-    .gallery { gap: var(--space-6); }
-}
-
-@media (max-width: 46rem) {
-    :root {
-        --space-7: 3.5rem;
-        --space-6: 2.75rem;
-        --text-lg: 1.5rem;
-    }
-
-    .features { grid-template-columns: 1fr; gap: var(--space-3); }
-    .gallery { padding: 0 var(--space-2); }
-    .hero { padding: var(--space-5) 0; }
-    nav { gap: var(--space-1) var(--space-3); }
-    table.compare th,
-    table.compare td { padding: 0.7rem var(--space-1); }
-}
-
-/* Below 600px the icon steps down so it never crowds the title. */
-@media (max-width: 37.5rem) {
-    .hero .app-icon { width: 120px; height: 120px; }
+@media (max-width: 330px) {
+    .grp dl { grid-template-columns: 1fr; }
 }
