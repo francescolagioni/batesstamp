@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add Bates numbers to a PDF online, free, no upload — Bates Stamp</title>
+<meta name="description" content="Stamp a Bates number such as ABC000001 on every page of a short PDF, free, in your browser. Your files never leave your device.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<link rel="canonical" href="https://francescolagioni.github.io/batesstamp/add-bates-numbers-to-pdf-online-free.html">
+<meta name="google-site-verification" content="0Fkn_wu-noSVgcpJXr1SHPMTS2Ft7W7g7rR6c6q0I0M" />
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="tool/tool.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Add Bates numbers to a PDF (free browser tool)","url":"https://francescolagioni.github.io/batesstamp/add-bates-numbers-to-pdf-online-free.html","applicationCategory":"BusinessApplication","operatingSystem":"Any (runs in the browser)","browserRequirements":"A current browser with JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":"en","author":{"@type":"Person","name":"Corrado Lagioni"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is my PDF uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. The page reads the file inside your browser with a copy of the open-source pdf-lib library stored on this site, writes the numbers there, and hands the new file straight to your downloads. No server receives it, and the page loads nothing from other sites."}},{"@type":"Question","name":"Why only 10 pages?","acceptedAnswer":{"@type":"Answer","text":"The browser tool is a sample: one short PDF at a time. Bates Stamp, the Mac app, numbers whole productions of many files, and is free for productions up to 50 pages."}},{"@type":"Question","name":"Can I search for the number in the stamped file?","acceptedAnswer":{"@type":"Answer","text":"Yes. The number is written as text in Helvetica, so a search for ABC000001 in Preview or Acrobat finds it."}},{"@type":"Question","name":"Does it work with password-protected PDFs?","acceptedAnswer":{"@type":"Answer","text":"No. An encrypted PDF is refused here. The Mac app asks for the password of a PDF that needs one to open, then numbers the copy with a printable note that carries the number, which a text search does not find; the copy still opens only with the original password, and the summary says both. A PDF whose owner forbids changes is refused until you unlock it with its owner password."}}]}
+</script>
+</head>
+<body class="bates tool-page">
+
+<a class="skip" href="#content">Skip to content</a>
+<aside class="insp" aria-label="Bates Stamp at a glance">
+    <a class="app" href="index.html"><img src="icon.png" alt="Bates Stamp app icon" width="60" height="60"><span><b>Bates Stamp</b><small>Bates numbering for Mac</small></span></a>
+    <div class="grp">
+        <p class="grp-h">At a glance</p>
+        <dl>
+            <div><dt>Free</dt><dd>Productions up to 50 pages</dd></div>
+            <div><dt>Bates Stamp Pro</dt><dd>$39.99 once</dd></div>
+            <div><dt>Subscription</dt><dd>None</dd></div>
+            <div><dt>Account</dt><dd>None</dd></div>
+            <div><dt>Works offline</dt><dd>Yes</dd></div>
+            <div><dt>Requires</dt><dd>macOS 14 or later</dd></div>
+            <div><dt>Runs on</dt><dd>Apple silicon and Intel</dd></div>
+        </dl>
+    </div>
+    <a class="badge" href="https://apps.apple.com/us/app/bates-stamp-pdf-numbering/id6811325879">
+        <picture>
+            <source srcset="mac-app-store-badge-white.svg" media="(prefers-color-scheme: dark)">
+            <img src="mac-app-store-badge-black.svg" alt="Download Bates Stamp on the Mac App Store" width="180" height="46">
+        </picture>
+    </a>
+    <nav class="side-nav" aria-label="Site">
+        <a href="index.html">Product</a>
+        <a href="guide.html">Guide</a>
+        <a href="what-is-a-bates-number.html">Basics</a>
+        <a href="how-to-bates-number-pdf-mac.html">Mac options</a>
+        <a href="bates-numbering-multiple-files.html">Multiple files</a>
+        <a href="add-bates-numbers-to-pdf-online-free.html" aria-current="page">Free online tool</a>
+        <a href="compare.html">Compare</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+    </nav>
+    <p class="family">More Mac apps by the same developer: <a href="https://francescolagioni.github.io/pdfcompare/apps.html">Lagioni Apps</a></p>
+</aside>
+<div class="stream" id="content">
+
+<main class="wrap">
+
+    <div class="page-head">
+        <h1>Add Bates numbers to a PDF online, free, no upload</h1>
+        <p class="lead">Drop one short PDF, type a prefix and a start number, and download the same PDF with ABC000001, ABC000002 and so on at the bottom right of each page. It all happens in this browser tab. <strong>Your files never leave your device.</strong></p>
+    </div>
+
+    <section id="bates" class="bt" data-store="https://apps.apple.com/us/app/bates-stamp-pdf-numbering/id6811325879" aria-label="Add Bates numbers to a PDF">
+        <label class="slot"><input type="file" accept="application/pdf,.pdf"><span class="slot-btn">Choose PDF</span><span class="slot-hint">or drop it here</span><span class="slot-file" aria-live="polite"></span></label>
+        <div class="bt-fields">
+            <label for="bt-prefix">Prefix<input id="bt-prefix" type="text" placeholder="ABC" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+            <label for="bt-start">Start number<input id="bt-start" type="text" inputmode="numeric" value="1" maxlength="9" autocomplete="off"></label>
+            <p class="bt-fixed">Six digits, Helvetica 10&nbsp;pt, bottom right.</p>
+        </div>
+        <p class="bt-msg" role="alert"></p>
+        <p class="bt-live sr" aria-live="polite"></p>
+        <div class="bt-out"></div>
+        <noscript><p class="bt-limit">The stamping needs JavaScript.</p></noscript>
+    </section>
+
+    <section class="block">
+        <h2>What you get</h2>
+        <p>A copy named after the original with <code>-bates</code> added, for example <code>letter-bates.pdf</code>. Each page carries one number, in order: with prefix <code>ABC</code> and start number 1, a seven-page letter runs from <code>ABC000001</code> to <code>ABC000007</code>. The number sits 36 points from the right edge and 24 from the bottom of the page as you see it, so a landscape or rotated page gets it in the same corner. Your original file is not changed.</p>
+        <p>The tool takes one PDF of up to 10 pages and 20 MB. The place, the font and the six digits are fixed, so the last number can be at most 999999. It refuses files that are encrypted, damaged or not PDFs, and says which.</p>
+    </section>
+
+    <section class="block">
+        <h2>Where the file goes</h2>
+        <p>Nowhere. The page opens the PDF with a copy of pdf-lib, an open-source PDF library, kept on this site, adds the numbers in your tab and saves the result to your downloads. The page has no analytics and no cookies, and its security policy lets it load files only from this site, so it has nowhere to send yours.</p>
+    </section>
+
+    <section class="block">
+        <h2>What the app does that this page does not</h2>
+        <ul>
+            <li>A whole production at once: drop many files or folders and the numbering runs on from one file to the next. Free for productions up to 50 pages; Bates Stamp Pro removes the limit for $39.99, once.</li>
+            <li>Prefix, suffix and 1 to 15 digits; six positions with an offset, and your choice of font, size and colour.</li>
+            <li>A <code>bates_log.csv</code> register beside the copies, with first and last number, page count and the SHA-256 of each file.</li>
+            <li>The next production continues from the last number used for that prefix, with a warning before an overlap.</li>
+            <li>The app adds the number on top of the original bytes, so removing it gives back the original file exactly. This page writes a new file.</li>
+        </ul>
+    </section>
+
+    <section class="block">
+        <h2>Questions</h2>
+        <div class="faq">
+            <section>
+                <h3>Is my PDF uploaded?</h3>
+                <p>No. The page reads the file inside your browser with a copy of the open-source pdf-lib library stored on this site, writes the numbers there, and hands the new file straight to your downloads. No server receives it, and the page loads nothing from other sites.</p>
+            </section>
+            <section>
+                <h3>Why only 10 pages?</h3>
+                <p>The browser tool is a sample: one short PDF at a time. Bates Stamp, the Mac app, numbers whole productions of many files, and is free for productions up to 50 pages.</p>
+            </section>
+            <section>
+                <h3>Can I search for the number in the stamped file?</h3>
+                <p>Yes. The number is written as text in Helvetica, so a search for ABC000001 in Preview or Acrobat finds it.</p>
+            </section>
+            <section>
+                <h3>Does it work with password-protected PDFs?</h3>
+                <p>No. An encrypted PDF is refused here. The Mac app asks for the password of a PDF that needs one to open, then numbers the copy with a printable note that carries the number, which a text search does not find; the copy still opens only with the original password, and the summary says both. A PDF whose owner forbids changes is refused until you unlock it with its owner password.</p>
+            </section>
+        </div>
+    </section>
+
+    <section class="block">
+        <h2>Get Bates Stamp</h2>
+        <p>
+            Free for productions up to 50 pages. Bates Stamp Pro removes the
+            limit: <strong>$39.99</strong> once, no subscription. macOS 14 or
+            later, Apple silicon and Intel.
+        </p>
+        <p class="store">
+            <a class="store-badge" href="https://apps.apple.com/us/app/bates-stamp-pdf-numbering/id6811325879">
+                <picture>
+                    <source srcset="mac-app-store-badge-white.svg" media="(prefers-color-scheme: dark)">
+                    <img src="mac-app-store-badge-black.svg" alt="Download on the Mac App Store" width="180" height="46">
+                </picture>
+            </a>
+        </p>
+        <p class="availability">Available on the Mac App Store.</p>
+    </section>
+
+    <section class="block">
+        <h2>Related</h2>
+        <p>
+            <a href="what-is-a-bates-number.html">What is a Bates number?</a> — the format, the conventions, and the mistakes.<br>
+            <a href="add-bates-numbers-pdf-free-mac.html">Add Bates numbers for free on a Mac</a> — what fits in the free 50 pages.<br>
+            <a href="bates-numbering-multiple-files.html">Numbering across multiple files without restarting</a> — why it goes wrong and how to check.<br>
+            <a href="bates-number-prefix-suffix.html">Prefix and suffix formats</a> — why ACME000001 happens when you meant ACME-000001.
+        </p>
+        <p class="muted small">pdf-lib is © 2019 Andrew Dillon, under the <a href="tool/pdflib/LICENSE.md">MIT License</a>, and includes pako (MIT).</p>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="wrap-wide">
+        <p>BatesStamp — <a href="guide.html">Guide</a> · <a href="compare.html">Compare</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a></p>
+        <p class="publisher">
+            BatesStamp is published by LGN Service di Corrado Lagioni<br>
+            Via Mabellini 19, 25015 Desenzano del Garda (BS), Italy<br>
+            Contact: <a href="mailto:batesstamp.support@gmail.com">batesstamp.support@gmail.com</a>
+        </p>
+    </div>
+</footer>
+
+</div>
+<script src="tool/pdflib/pdf-lib.min.js"></script>
+<script src="tool/bates-tool.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+/* Free browser tool: one PDF in, the same PDF out with a Bates number on each page.
+   The result is drawn as the pages themselves, in their real proportions, with the
+   number where it will land. Uses the site's variables (style.css). */
+.bt { margin: 8px 0 48px; }
+.slot { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 18px 18px 16px; min-height: 130px;
+        background: var(--win); border: 1.5px dashed var(--line); border-radius: 12px; cursor: pointer; max-width: var(--measure); }
+.slot:hover, .slot.over { border-color: var(--link); }
+.slot.over { background: color-mix(in srgb, var(--link) 8%, var(--win)); }
+.slot:focus-within { outline: 3px solid var(--link); outline-offset: 2px; }
+.slot input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.slot-btn { align-self: flex-start; background: var(--sel); color: #fff; font-weight: 600; font-size: 15px; padding: 8px 14px; border-radius: 8px; }
+.slot-hint { font-size: 14px; color: var(--muted); }
+.slot-file { margin-top: auto; font-size: 14px; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+.slot.full { border-style: solid; border-color: var(--link); }
+.slot.full .slot-btn { background: transparent; color: var(--link); padding: 0; }
+.slot.full .slot-hint { display: none; }
+.slot.bad { border-color: #C0392B; }
+.slot.busy { opacity: .6; cursor: progress; }
+.slot.bad .slot-file { color: #C0392B; }
+
+.bt-fields { display: flex; flex-wrap: wrap; gap: 14px 18px; margin: 20px 0 0; max-width: var(--measure); }
+.bt-fields label { display: flex; flex-direction: column; gap: 4px; font: 600 12px/1 var(--sans); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.bt-fields input { font: 500 20px/1.2 var(--mono); color: var(--ink); background: var(--pane); border: 1px solid var(--line); border-radius: 8px;
+                   padding: 8px 10px; min-width: 0; }
+.bt-fields input:focus { border-color: var(--link); outline: 2px solid var(--link); outline-offset: 0; }
+.bt-fields input[aria-invalid="true"] { border-color: #C0392B; }
+#bt-prefix { width: 11ch; }
+#bt-start { width: 9ch; }
+.bt-fixed { align-self: flex-end; font-size: 14px; color: var(--muted); margin: 0; padding-bottom: 10px; }
+.bt-msg { font-size: 14px; color: #C0392B; margin: 8px 0 0; min-height: 1px; }
+.bt-msg:empty { display: none; }
+
+.bt-out:empty { display: none; }
+.bt-out { margin-top: 28px; border-top: 2px solid var(--ink); padding-top: 16px; }
+/* The range, as the app shows it before stamping: big, because it is the answer. */
+.bt-range { font: 700 clamp(22px, 6.2vw, 50px)/1.1 var(--mono); letter-spacing: -.02em; color: var(--ink);
+            max-width: none; margin: 0 0 22px; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.bt-arrow { color: var(--muted); font-weight: 400; }
+.bt-pages { list-style: none; padding: 0; margin: 0 0 24px; max-width: none;
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 22px 18px; align-items: end; }
+.pg { margin: 0; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.pg-sheet { position: relative; width: 100%; background: #fff; border: 1px solid #B9BEC4; overflow: hidden; }
+/* Real place, readable size: anchored at the app's offsets, drawn larger than 10 pt would be at this scale. */
+.pg-num { position: absolute; font: 600 11px/1 Helvetica, Arial, sans-serif; color: #000; white-space: nowrap;
+          max-width: 88%; overflow: hidden; text-overflow: ellipsis; background: color-mix(in srgb, var(--sel) 14%, #fff); padding: 2px 3px; }
+.pg-cap { font-size: 12px; color: var(--muted); }
+.bt-go { margin: 0; }
+.bt-go .button { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.bt-go .button:disabled { opacity: .6; cursor: progress; }
+.bt-saved { font-size: 15px; color: var(--muted); margin: 10px 0 0; }
+.bt-saved:empty { display: none; }
+.bt-limit { margin: 0; font-size: 16px; max-width: var(--measure); }
+.small { font-size: 14px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-color-scheme: dark) {
+  .slot.bad, .bt-fields input[aria-invalid="true"] { border-color: #FF8A80; }
+  .slot.bad .slot-file, .bt-msg { color: #FF8A80; }
+  .pg-sheet { border-color: #5C6268; }
+}
+@media (max-width: 640px) {
+  .slot { min-height: 0; }
+  .bt-pages { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; }
+}
